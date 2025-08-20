@@ -1,0 +1,118 @@
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: #282828;
+  border-radius: 0.75rem;
+  border: 1px solid #404040;
+}
+
+.search-bar__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar__icon {
+  position: absolute;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #b3b3b3;
+  z-index: 1;
+}
+
+.search-bar__input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: #404040;
+  border: 1px solid #535353;
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-bar__input::placeholder {
+  color: #b3b3b3;
+}
+
+.search-bar__input:focus {
+  border-color: #1db954;
+  box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.2);
+}
+
+.search-bar__clear {
+  position: absolute;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  color: #b3b3b3;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.search-bar__clear:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.search-bar__filters {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-bar__filter {
+  padding: 0.5rem 0.75rem;
+  background: #404040;
+  border: 1px solid #535353;
+  border-radius: 0.375rem;
+  color: white;
+  font-size: 0.875rem;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-bar__filter:focus {
+  border-color: #1db954;
+}
+
+.search-bar__filter option {
+  background: #404040;
+  color: white;
+}
+
+.search-bar__toggle-filters {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid #535353;
+  border-radius: 0.375rem;
+  color: #b3b3b3;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-bar__toggle-filters:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-color: #1db954;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-bar__filters {
+    flex-direction: column;
+  }
+  
+  .search-bar__filter {
+    width: 100%;
+  }
+}

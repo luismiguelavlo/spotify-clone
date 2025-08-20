@@ -1,0 +1,103 @@
+.navbar {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #404040;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+  gap: 2rem;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+}
+
+.navbar__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.navbar__title:hover {
+  transform: scale(1.05);
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar__username {
+  color: #b3b3b3;
+  font-weight: 500;
+}
+
+.navbar__auth {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar__navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.navbar__navigation ui-button.active {
+  background: rgba(29, 185, 84, 0.2);
+  color: #1ed760 !important;
+  border: 1px solid #1db954;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar__container {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .navbar__title {
+    font-size: 1.25rem;
+  }
+
+  .navbar__username {
+    display: none;
+  }
+
+  .navbar__navigation {
+    gap: 0.25rem;
+  }
+
+  .navbar__navigation ui-button {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+}

@@ -1,0 +1,115 @@
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.ui-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Variantes */
+.ui-button--primary {
+  background: linear-gradient(135deg, #1db954 0%, #1ed760 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
+}
+
+.ui-button--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1ed760 0%, #1db954 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(29, 185, 84, 0.4);
+}
+
+.ui-button--secondary {
+  background: #282828;
+  color: white;
+  border: 1px solid #404040;
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background: #404040;
+  border-color: #535353;
+}
+
+.ui-button--outline {
+  background: transparent;
+  color: #1db954;
+  border: 2px solid #1db954;
+}
+
+.ui-button--outline:hover:not(:disabled) {
+  background: #1db954;
+  color: white;
+}
+
+.ui-button--ghost {
+  background: transparent;
+  color: #b3b3b3;
+}
+
+.ui-button--ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.ui-button--danger {
+  background: #e74c3c;
+  color: white;
+}
+
+.ui-button--danger:hover:not(:disabled) {
+  background: #c0392b;
+}
+
+/* Tamaños */
+.ui-button--sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  min-height: 2rem;
+}
+
+.ui-button--md {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  min-height: 2.5rem;
+}
+
+.ui-button--lg {
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  min-height: 3rem;
+}
+
+/* Ancho completo */
+.ui-button--full-width {
+  width: 100%;
+}
+
+/* Loading state */
+.ui-button--loading {
+  pointer-events: none;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

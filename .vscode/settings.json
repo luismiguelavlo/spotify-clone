@@ -1,0 +1,10 @@
+{
+  "cursor.rules.enabled": true,
+  "cursor.rules.autoApply": true,
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "typescript.suggest.autoImports": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}

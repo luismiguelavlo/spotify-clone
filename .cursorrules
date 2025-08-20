@@ -1,0 +1,178 @@
+# Angular 20 Development Rules
+
+## Component Architecture
+
+### Component Structure
+
+- **ALWAYS** use standalone components (Angular 20 standard)
+- Follow the naming convention: `ComponentNameComponent` for class names
+- Use kebab-case for file names: `component-name.component.ts`
+- Keep components focused on a single responsibility
+- Use OnPush change detection strategy when possible for better performance
+- **NEVER** use NgModules for new components
+
+### Component Template Rules
+
+- **ALWAYS** use Angular 20 control flow syntax (`@if`, `@for`, `@switch`) instead of `*ngIf`, `*ngFor`, `*ngSwitch`
+- Prefer `@for` with `track` function for better performance: `@for (item of items; track item.id)`
+- Use `@if` with `@else` blocks for conditional rendering
+- Avoid complex logic in templates; move to component methods
+- Use Angular signals for reactive state management
+- **NEVER** use structural directives (`*ngIf`, `*ngFor`) in new code
+
+### Component Class Rules
+
+```typescript
+// ✅ Good - Standalone component with signals and inject function
+@Component({
+  selector: "app-user-list",
+  standalone: true,
+  imports: [CommonModule, UserCardComponent],
+  template: `
+    @for (user of users(); track user.id) {
+    <app-user-card [user]="user" />
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class UserListComponent {
+  private userService = inject(UserService);
+  users = signal<User[]>([]);
+
+  constructor() {
+    this.loadUsers();
+  }
+
+  private loadUsers(): void {
+    this.userService.getUsers().subscribe((users) => {
+      this.users.set(users);
+    });
+  }
+}
+```
+
+## Dependency Injection
+
+### Service Rules
+
+- **ALWAYS** use `inject()` function instead of constructor injection when possible
+- Create services as standalone providers
+- Use `providedIn: 'root'` for singleton services
+- Use `providedIn: 'any'` for services that should have separate instances per lazy-loaded module
+- **NEVER** use constructor injection when `inject()` is available
+
+```typescript
+// ✅ Good - Modern service with inject function
+@Injectable({
+  providedIn: "root",
+})
+export class UserService {
+  private http = inject(HttpClient);
+  private apiUrl = "https://api.example.com/users";
+
+  getUsers(): Observable<User[]> {
+    return this.http.get<User[]>(this.apiUrl);
+  }
+}
+```
+
+## State Management
+
+### Signals (Angular 20 Preferred)
+
+- **ALWAYS** use signals for reactive state management
+- Prefer computed signals for derived state
+- Use effect() for side effects
+- Avoid manual change detection
+- **NEVER** use BehaviorSubject when signals are available
+
+```typescript
+// ✅ Good - Signal-based state management
+export class UserStore {
+  private users = signal<User[]>([]);
+  private loading = signal(false);
+
+  // Computed signal
+  readonly activeUsers = computed(() =>
+    this.users().filter((user) => user.isActive)
+  );
+
+  // Actions
+  setUsers(users: User[]): void {
+    this.users.set(users);
+  }
+
+  setLoading(loading: boolean): void {
+    this.loading.set(loading);
+  }
+}
+```
+
+## Forms
+
+### Reactive Forms (Preferred)
+
+- **ALWAYS** use reactive forms for complex form logic
+- Implement proper validation with custom validators
+- Use typed forms for better type safety
+- Handle form submission with proper error handling
+- Use `inject(FormBuilder)` instead of constructor injection
+
+```typescript
+// ✅ Good - Typed reactive form with inject function
+export class UserFormComponent {
+  private fb = inject(FormBuilder);
+
+  userForm = this.fb.group({
+    name: ["", [Validators.required, Validators.minLength(2)]],
+    email: ["", [Validators.required, Validators.email]],
+    age: [0, [Validators.required, Validators.min(18)]],
+  });
+
+  onSubmit(): void {
+    if (this.userForm.valid) {
+      // Handle form submission
+    }
+  }
+}
+```
+
+## Common Anti-patterns to Avoid
+
+### ❌ Avoid These Patterns
+
+- Using `*ngIf` and `*ngFor` instead of new control flow (`@if`, `@for`)
+- Constructor injection when `inject()` is available
+- Manual change detection calls
+- Complex logic in templates
+- Not using OnPush change detection
+- Ignoring TypeScript strict mode
+- Not implementing proper error handling
+- Using any type instead of proper interfaces
+- Not testing components and services
+- Ignoring accessibility requirements
+- Using NgModules for new components
+- Using BehaviorSubject when signals are available
+- Not using standalone components
+
+## Code Review Checklist
+
+### Review Points
+
+- [ ] Component follows standalone pattern
+- [ ] Uses new control flow syntax (`@if`, `@for`, `@switch`)
+- [ ] Implements proper error handling
+- [ ] Uses signals for state management
+- [ ] Follows TypeScript best practices
+- [ ] Includes unit tests
+- [ ] Implements accessibility features
+- [ ] Uses `inject()` function for dependency injection
+- [ ] Follows naming conventions
+- [ ] Implements proper form validation
+- [ ] Uses OnPush change detection
+- [ ] Implements proper routing
+- [ ] Follows security best practices
+- [ ] Includes proper documentation
+- [ ] Uses `@defer` blocks where appropriate
+- [ ] No NgModules in new code
+- [ ] No structural directives (`*ngIf`, `*ngFor`)

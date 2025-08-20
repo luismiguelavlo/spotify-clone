@@ -1,0 +1,10 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+}

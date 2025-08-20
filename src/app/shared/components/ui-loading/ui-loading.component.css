@@ -1,0 +1,157 @@
+.ui-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.ui-loading--full-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+}
+
+/* Tamaños */
+.ui-loading--sm {
+  gap: 0.5rem;
+}
+
+.ui-loading--md {
+  gap: 1rem;
+}
+
+.ui-loading--lg {
+  gap: 1.5rem;
+}
+
+/* Spinner */
+.ui-loading__spinner {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid #404040;
+  border-top: 3px solid #1db954;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.ui-loading--sm .ui-loading__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 2px;
+}
+
+.ui-loading--lg .ui-loading__spinner {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+}
+
+/* Dots */
+.ui-loading__dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ui-loading__dots .dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #1db954;
+  border-radius: 50%;
+  animation: dots 1.4s ease-in-out infinite both;
+}
+
+.ui-loading__dots .dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.ui-loading__dots .dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.ui-loading--sm .ui-loading__dots .dot {
+  width: 0.375rem;
+  height: 0.375rem;
+}
+
+.ui-loading--lg .ui-loading__dots .dot {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+/* Pulse */
+.ui-loading__pulse {
+  width: 2rem;
+  height: 2rem;
+  background: #1db954;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.ui-loading--sm .ui-loading__pulse {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.ui-loading--lg .ui-loading__pulse {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Mensaje */
+.ui-loading__message {
+  color: #b3b3b3;
+  font-size: 0.875rem;
+  text-align: center;
+  margin: 0;
+}
+
+.ui-loading--sm .ui-loading__message {
+  font-size: 0.75rem;
+}
+
+.ui-loading--lg .ui-loading__message {
+  font-size: 1rem;
+}
+
+/* Animaciones */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dots {
+  0%,
+  80%,
+  100% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+}
